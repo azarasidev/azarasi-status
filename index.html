@@ -211,6 +211,9 @@ function render(d) {
 }
 
 function load() {
+  // タブが見えていない間（画面ロック中など）は更新しない。
+  // 開きっぱなしのタブが夜通し「使用中」として数えられるのを防ぐため。
+  if (document.hidden) return;
   // プレースホルダが残っている = まだデプロイ設定が済んでいないのでデモ表示
   if (UPSTASH_URL.indexOf('__UPSTASH') === 0 || UPSTASH_RO_TOKEN.indexOf('__UPSTASH') === 0) {
     render(demoData());
@@ -232,6 +235,10 @@ function load() {
 }
 load();
 setInterval(load, 60000);
+// タブに戻ってきたらすぐ最新表示に更新する（非表示中は load() が何もしない）
+document.addEventListener('visibilitychange', function() {
+  if (!document.hidden) load();
+});
 </script>
 </body>
 </html>
