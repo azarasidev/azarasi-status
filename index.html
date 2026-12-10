@@ -4,89 +4,101 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>あざらしSMP サービス稼働状況 | Azarasinet</title>
-<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-v2.png">
 <meta name="apple-mobile-web-app-title" content="稼働状況">
 <style>
-  :root { color-scheme: light; }
+  :root { color-scheme: dark; }
   * { box-sizing: border-box; }
-  body { margin: 0; color: #1f2328; background: #f6f8fa;
+  html, body { overflow-x: hidden; }
+  body { margin: 0; color: #f2f5fb; background: #112460;
          font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif;
-         font-size: 14px; line-height: 1.6; }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px 40px; }
+         font-size: 15px; line-height: 1.7; }
+  a { color: #8ec9ff; text-decoration: underline; text-underline-offset: 3px; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px 56px; }
   /* ヘッダー */
-  .site-header { background: #16324f; color: #fff; }
-  .site-header .wrap { padding-top: 18px; padding-bottom: 16px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-  .site-header h1 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: .02em; }
-  .site-header .brand { display: flex; align-items: center; gap: 11px; }
-  .site-header .brand img { height: 42px; width: auto; display: block; }
-  .site-header .brand-sub { font-size: 10.5px; color: #b9c9da; letter-spacing: .14em; margin-top: 1px; }
-  .site-header .updated { font-size: 12px; color: #b9c9da; }
-  .badge { display: inline-block; border: 1px solid #bf8700; color: #9a6700; background: #fff8c5;
-           font-size: 11.5px; padding: 1px 8px; margin-top: 8px; }
+  .site-header .wrap { padding-top: 26px; padding-bottom: 0; }
+  .site-header .brand { display: flex; align-items: center; gap: 14px; }
+  .site-header .seal { width: 30px; height: 30px; border-radius: 7px; display: block; flex-shrink: 0; }
+  .site-header .logo { height: 38px; width: auto; max-width: 72vw; display: block; }
+  .site-header h1 { margin: 30px 0 2px; font-size: 24px; font-weight: 700; letter-spacing: .01em; line-height: 1.4; }
+  .site-header .brand-sub { font-size: 11px; color: #8ec9ff; letter-spacing: .18em; }
+  .site-header .updated { font-size: 13px; color: #a8bdd6; margin-top: 10px; }
+  .badge { color: #e8c872; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
   /* 全体ステータス */
-  .overall { background: #fff; border: 1px solid #d0d7de; border-left: 5px solid #57606a; margin-top: 20px; padding: 14px 18px; }
-  .overall .big { font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 9px; }
-  .overall .sub { color: #57606a; font-size: 12.5px; margin-top: 3px; }
-  .overall.ok { border-left-color: #1a7f37; }
-  .overall.partial { border-left-color: #bf8700; }
-  .overall.down { border-left-color: #cf222e; }
-  .dot { width: 11px; height: 11px; border-radius: 50%; background: #57606a; flex-shrink: 0; }
-  .dot.ok { background: #1a7f37; }
-  .dot.partial { background: #bf8700; }
-  .dot.down { background: #cf222e; }
+  .overall { border-top: 1px solid rgba(255,255,255,.28); border-bottom: 1px solid rgba(255,255,255,.28);
+             margin-top: 26px; padding: 20px 0; }
+  .overall .big { font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 10px; line-height: 1.45; }
+  .overall .sub { color: #a8bdd6; font-size: 13.5px; margin-top: 4px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #a8bdd6; flex-shrink: 0; }
+  .dot.ok { background: #7ed492; }
+  .dot.partial { background: #e8c872; }
+  .dot.down, .dot.ng { background: #ff9a9a; }
+  .dot.unknown, .dot.unk { background: #a8bdd6; }
   /* サービス一覧テーブル */
-  .panel { background: #fff; border: 1px solid #d0d7de; margin-top: 16px; }
-  .table-scroll { overflow-x: auto; }
-  table.services { width: 100%; border-collapse: collapse; min-width: 640px; }
-  table.services th, table.services td { padding: 10px 14px; text-align: left; vertical-align: middle; }
-  table.services thead th { background: #f6f8fa; border-bottom: 1px solid #d0d7de; font-size: 12px; color: #57606a; font-weight: 600; white-space: nowrap; }
-  table.services tbody tr { border-bottom: 1px solid #eaeef2; }
-  table.services tbody tr:last-child { border-bottom: none; }
-  .svc-name { font-weight: 600; white-space: nowrap; }
+  .panel { margin-top: 8px; }
+  table.services { width: 100%; border-collapse: collapse; }
+  table.services th, table.services td { padding: 13px 12px 13px 0; text-align: left; vertical-align: middle; }
+  table.services th:last-child, table.services td:last-child { padding-right: 0; }
+  table.services thead th { border-bottom: 1px solid rgba(255,255,255,.28); font-size: 12.5px; color: #a8bdd6; font-weight: 600; white-space: nowrap; }
+  table.services tbody tr { border-bottom: 1px solid rgba(255,255,255,.14); }
+  .svc-name { font-weight: 600; }
   .status { white-space: nowrap; font-weight: 600; }
-  .status .dot { display: inline-block; width: 9px; height: 9px; margin-right: 6px; vertical-align: 1px; }
-  .status.ok { color: #1a7f37; }
-  .status.ng { color: #cf222e; }
-  .status.unk { color: #57606a; }
-  .num { white-space: nowrap; color: #1f2328; }
-  .num .unit { color: #57606a; font-size: 12px; }
-  .uptime-cell { min-width: 190px; }
-  .uptime-head { display: flex; justify-content: space-between; font-size: 11.5px; color: #57606a; }
-  .bar { display: flex; gap: 1px; margin-top: 4px; }
-  .seg { flex: 1; height: 14px; background: #eaeef2; }
-  .seg.full { background: #2da44e; }
+  .status .dot { display: inline-block; width: 8px; height: 8px; margin-right: 7px; vertical-align: 1px; }
+  .status.ok { color: #7ed492; }
+  .status.ng { color: #ff9a9a; }
+  .status.unk { color: #a8bdd6; }
+  .num { white-space: nowrap; }
+  .num .unit { color: #a8bdd6; font-size: 12.5px; }
+  .uptime-cell { min-width: 180px; }
+  .uptime-head { display: flex; justify-content: space-between; font-size: 12px; color: #a8bdd6; }
+  .bar { display: flex; gap: 1px; margin-top: 5px; }
+  .seg { flex: 1; height: 14px; background: rgba(255,255,255,.18); min-width: 0; }
+  .seg.full { background: #3fae6a; }
   .seg.part { background: #d4a72c; }
-  .seg.low { background: #cf222e; }
-  .seg.none { background: #eaeef2; }
+  .seg.low { background: #e5534b; }
+  .seg.none { background: rgba(255,255,255,.18); }
   /* お知らせ */
-  .section-title { margin: 28px 0 0; font-size: 15px; font-weight: 700; padding-bottom: 6px; border-bottom: 2px solid #16324f; }
-  .notice { background: #fff; border: 1px solid #d0d7de; padding: 12px 16px; margin-top: 10px; }
-  .notice .nhead { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
-  .notice .kind { font-size: 11px; font-weight: 600; border: 1px solid #57606a; color: #57606a; padding: 0 7px; white-space: nowrap; }
-  .notice.maintenance .kind { border-color: #bf8700; color: #9a6700; }
-  .notice.incident .kind { border-color: #cf222e; color: #cf222e; }
-  .notice .ntitle { font-weight: 700; font-size: 14px; }
-  .notice .ndate { color: #57606a; font-size: 12px; }
-  .notice .nbody { color: #1f2328; font-size: 13.5px; margin-top: 6px; line-height: 1.7; white-space: pre-wrap; }
-  .empty { color: #57606a; padding: 16px 2px 0; font-size: 13px; }
-  footer { color: #57606a; font-size: 12px; padding: 26px 0 4px; line-height: 1.9; border-top: 1px solid #d0d7de; margin-top: 30px; }
+  .section-title { margin: 44px 0 0; font-size: 18px; font-weight: 700; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,.28); }
+  .notice { padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,.14); }
+  .notice .nhead { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+  .notice .kind { font-size: 12.5px; font-weight: 600; color: #8ec9ff; white-space: nowrap; }
+  .notice.maintenance .kind { color: #e8c872; }
+  .notice.incident .kind { color: #ff9a9a; }
+  .notice .ntitle { font-weight: 700; font-size: 15px; }
+  .notice .ndate { color: #a8bdd6; font-size: 12.5px; }
+  .notice .nbody { font-size: 14px; margin-top: 6px; line-height: 1.8; white-space: pre-wrap; overflow-wrap: break-word; }
+  .empty { color: #a8bdd6; padding: 16px 0 0; font-size: 14px; }
+  footer { color: #a8bdd6; font-size: 13px; padding: 22px 0 4px; line-height: 1.9; border-top: 1px solid rgba(255,255,255,.28); margin-top: 44px; overflow-wrap: break-word; }
+  @media (max-width: 700px) {
+    .wrap { padding: 0 16px 44px; }
+    .site-header .wrap { padding-top: 20px; }
+    .site-header .logo { height: 32px; }
+    .site-header h1 { font-size: 21px; margin-top: 24px; }
+    table.services thead { display: none; }
+    table.services, table.services tbody, table.services tr, table.services td { display: block; width: 100%; }
+    table.services tbody tr { padding: 14px 0; }
+    table.services td { padding: 1px 0; }
+    table.services td.svc-name { font-size: 16px; padding-bottom: 3px; overflow-wrap: break-word; }
+    table.services td:nth-child(2), table.services td:nth-child(3), table.services td:nth-child(4) {
+      display: inline-block; width: auto; margin-right: 16px; font-size: 14px; }
+    table.services td:nth-child(3)::before { content: "プレイヤー "; color: #a8bdd6; font-size: 12.5px; }
+    table.services td:nth-child(4)::before { content: "応答時間 "; color: #a8bdd6; font-size: 12.5px; }
+    .uptime-cell { min-width: 0; margin-top: 8px; }
+  }
 </style>
 </head>
 <body>
 <header class="site-header">
   <div class="wrap">
     <div class="brand">
-      <img src="/logo.png" alt="Azarasinet">
-      <div>
-        <h1>あざらしSMP サービス稼働状況</h1>
-        <div class="brand-sub">AZARASINET</div>
-      </div>
+      <img class="seal" src="seal-icon.png" alt="">
+      <img class="logo" src="azarasinet-logo.png" alt="Azarasinet">
     </div>
-    <div>
-      <div class="updated" id="updated">読み込み中…</div>
-      <div id="demo"></div>
-    </div>
+    <h1>あざらしSMP サービス稼働状況</h1>
+    <div class="brand-sub">AZARASINET</div>
+    <div class="updated" id="updated">読み込み中…</div>
+    <div id="demo"></div>
   </div>
 </header>
 <div class="wrap">
@@ -94,7 +106,7 @@
   <div class="big"><span class="dot"></span>確認中</div>
   <div class="sub">状態を取得しています</div>
 </section>
-<main class="panel"><div class="table-scroll"><table class="services">
+<main class="panel"><div><table class="services">
   <thead><tr><th>サービス</th><th>状態</th><th>プレイヤー</th><th>応答時間</th><th>稼働率（過去30日間）</th></tr></thead>
   <tbody id="cards"></tbody>
 </table></div></main>
