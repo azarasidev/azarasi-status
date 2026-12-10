@@ -16,11 +16,15 @@
          font-size: 15px; line-height: 1.7; }
   a { color: #8ec9ff; text-decoration: underline; text-underline-offset: 3px; }
   .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px 56px; }
+  /* 全サービス共通の上部バー（SMP公式サイトと同形式） */
+  .azarasinet-topbar { background: #112460; color: #fff; border-bottom: 1px solid rgba(255,255,255,.28); }
+  .azarasinet-topbar-inner { max-width: 860px; margin: 0 auto; padding: 10px 20px;
+                             display: flex; align-items: center; gap: 10px; }
+  .azarasinet-topbar-icon { width: 30px; height: 30px; border-radius: 20%; display: block; flex: 0 0 auto; }
+  .azarasinet-topbar-wordmark { height: 26px; width: auto; max-width: 45vw; display: block; }
+  .azarasinet-topbar-title { font-weight: 700; white-space: nowrap; }
   /* ヘッダー */
-  .site-header .wrap { padding-top: 26px; padding-bottom: 0; }
-  .site-header .brand { display: flex; align-items: center; gap: 14px; }
-  .site-header .seal { width: 30px; height: 30px; border-radius: 7px; display: block; flex-shrink: 0; }
-  .site-header .logo { height: 38px; width: auto; max-width: 72vw; display: block; }
+  .site-header .wrap { padding-top: 0; padding-bottom: 0; }
   .site-header h1 { margin: 30px 0 2px; font-size: 24px; font-weight: 700; letter-spacing: .01em; line-height: 1.4; }
   .site-header .brand-sub { font-size: 11px; color: #8ec9ff; letter-spacing: .18em; }
   .site-header .updated { font-size: 13px; color: #a8bdd6; margin-top: 10px; }
@@ -72,8 +76,8 @@
   footer { color: #a8bdd6; font-size: 13px; padding: 22px 0 4px; line-height: 1.9; border-top: 1px solid rgba(255,255,255,.28); margin-top: 44px; overflow-wrap: break-word; }
   @media (max-width: 700px) {
     .wrap { padding: 0 16px 44px; }
-    .site-header .wrap { padding-top: 20px; }
-    .site-header .logo { height: 32px; }
+    .azarasinet-topbar-inner { padding: 8px 16px; gap: 8px; }
+    .azarasinet-topbar-wordmark { height: 22px; }
     .site-header h1 { font-size: 21px; margin-top: 24px; }
     table.services thead { display: none; }
     table.services, table.services tbody, table.services tr, table.services td { display: block; width: 100%; }
@@ -89,12 +93,15 @@
 </style>
 </head>
 <body>
+<div class="azarasinet-topbar">
+  <div class="azarasinet-topbar-inner">
+    <img class="azarasinet-topbar-icon" src="seal-icon.png" alt="">
+    <img class="azarasinet-topbar-wordmark" src="azarasinet-logo.png" alt="azarasinet">
+    <span class="azarasinet-topbar-title">Azarasi Status</span>
+  </div>
+</div>
 <header class="site-header">
   <div class="wrap">
-    <div class="brand">
-      <img class="seal" src="seal-icon.png" alt="">
-      <img class="logo" src="azarasinet-logo.png" alt="Azarasinet">
-    </div>
     <h1>あざらしSMP サービス稼働状況</h1>
     <div class="brand-sub">AZARASINET</div>
     <div class="updated" id="updated">読み込み中…</div>
